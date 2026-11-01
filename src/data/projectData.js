@@ -128,8 +128,7 @@ With this in mind, the project reimagines **Bradesco's onboarding and home exper
 
 projects.moobi.contentBlocks.push(
   { type: "image", src: require("../assets/moobi.png"), alt: "Moobi — visual overview" },
-  { type: "image", src: require("../assets/moobilogo.png"), alt: "Moobi — brand presentation" },
-  { type: "image", src: require("../assets/moobi-home-features.png"), alt: "Moobi — home screen features and accessible transit tools" },
+t  { type: "image", src: require("../assets/moobi-home-features.png"), alt: "Moobi — home screen features and accessible transit tools" },
   { type: "video", layout: "full", src: require("../assets/onboardingmoobi.mp4"), alt: "Moobi — onboarding experience" },
   { type: "video", layout: "full", src: require("../assets/fluxorota.mp4"), alt: "Moobi — route planning flow" },
 );

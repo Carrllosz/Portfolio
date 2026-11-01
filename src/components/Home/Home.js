@@ -1,10 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import homeMoobi from "../../assets/moobipubli.mp4";
+import { projects } from "../../data/projectData";
 import bahia from "../../assets/home-bahia.png";
 import alagoas from "../../assets/home-alagoas.png";
 import TypedText from "./TypedText";
 import { hasSeenIntro } from "./introSession";
 import "./Home.css";
+
+const showcase = [
+  { type: "video", src: require("../../assets/moobi.mp4") },
+  { type: "video", src: projects.naia.hero.src },
+  { type: "image", src: projects.caramelandia.hero.src },
+  { type: "image", src: require("../../assets/bradesco.png") },
+];
 
 function PlayIcon({ paused }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">{paused ? <path d="M8 5v14M16 5v14" /> : <path d="M7 4.8c0-1 1-1.6 1.8-1.1l12 7.2c.8.5.8 1.7 0 2.2l-12 7.2c-.8.5-1.8-.1-1.8-1.1Z" />}</svg>;
@@ -13,6 +20,10 @@ function PlayIcon({ paused }) {
 const Home = () => {
   const initialIntro = useRef(!hasSeenIntro());
   const video = useRef(null);
+  const mediaRefs = useRef([]);
+  const [slide, setSlide] = useState(0);
+  const [started, setStarted] = useState(false);
+  const imageElapsed = useRef(0);
   const timer = useRef(null);
   const autoplayHandled = useRef(false);
   const cursor = useRef(null);
@@ -20,10 +31,26 @@ const Home = () => {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [pointerVisible, setPointerVisible] = useState(false);
-  const startVideo = useCallback(async () => {
+  const startVideo = useCallback(() => {
     clearTimeout(timer.current);
-    try { await video.current?.play(); } catch { setPlaying(false); }
+    setStarted(true);
+    setPlaying(true);
   }, []);
+
+  useEffect(() => {
+    mediaRefs.current.forEach((item, index) => { if (item && index !== slide) { item.pause(); item.currentTime = 0; } });
+    video.current = mediaRefs.current[slide] || null;
+    const media = video.current;
+    if (!media) return;
+    if (playing) media.play().catch(() => setPlaying(false));
+    else media.pause();
+  }, [playing, slide]);
+
+  function nextSlide() {
+    imageElapsed.current = 0;
+    setProgress(0);
+    setSlide(current => (current + 1) % showcase.length);
+  }
 
   useEffect(() => {
     const scheduleAutoplay = () => {
@@ -52,29 +79,32 @@ const Home = () => {
   useEffect(() => {
     if (!playing) return;
     let frame;
-    const update = () => {
+    let previous;
+    const update = (now) => {
       const media = video.current;
       if (media && Number.isFinite(media.duration) && media.duration > 0) {
         setProgress(Math.min(1, media.currentTime / media.duration));
+      } else if (showcase[slide].type === "image") {
+        if (previous !== undefined) imageElapsed.current += now - previous;
+        setProgress(Math.min(1, imageElapsed.current / 6000));
+        if (imageElapsed.current >= 6000) { nextSlide(); return; }
       }
+      previous = now;
       frame = requestAnimationFrame(update);
     };
     frame = requestAnimationFrame(update);
     return () => cancelAnimationFrame(frame);
-  }, [playing]);
+  }, [playing, slide]);
 
   function toggleVideo() {
     autoplayHandled.current = true;
     clearTimeout(timer.current);
-    if (video.current?.paused) startVideo();
-    else video.current?.pause();
+    if (!playing) startVideo();
+    else setPlaying(false);
   }
 
   function toggleSound() {
-    const media = video.current;
-    if (!media) return;
-    media.muted = !media.muted;
-    setMuted(media.muted);
+    setMuted(current => !current);
   }
 
   function movePointer(event) {
@@ -85,8 +115,8 @@ const Home = () => {
   }
 
   return (
-    <section id="home" className={`portfolio-home${playing ? " is-playing" : ""}${initialIntro.current ? " has-opening" : ""}`} aria-label="Introduction" onPointerMove={movePointer} onPointerLeave={() => setPointerVisible(false)}>
-      <video ref={video} className="home-background" src={homeMoobi} muted={muted} onVolumeChange={() => setMuted(video.current?.muted ?? true)} loop playsInline preload="auto" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden="true" />
+    <section id="home" className={`portfolio-home${started ? " is-playing" : ""}${initialIntro.current ? " has-opening" : ""}`} aria-label="Introduction" onPointerMove={movePointer} onPointerLeave={() => setPointerVisible(false)}>
+      {showcase.map((item, index) => item.type === "video" ? <video key={item.src} ref={node => { mediaRefs.current[index] = node; }} className={`home-background${index === slide ? " is-active" : ""}`} src={item.src} muted={muted || index !== slide || !playing} playsInline preload="auto" onEnded={() => { if (index === slide) nextSlide(); }} aria-hidden="true" /> : <img key={item.src} className={`home-background${index === slide ? " is-active" : ""}`} src={item.src} alt="" aria-hidden="true" />)}
       <button className="home-video-surface" aria-label={playing ? "Pause background video" : "Play background video"} onClick={toggleVideo} tabIndex={-1} />
       <div className="home-biography">
         <p><TypedText>Born in </TypedText><span className="home-place" tabIndex={0}><TypedText offset={8}>Bahia</TypedText><img src={bahia} alt="Map of Bahia" /></span><TypedText offset={13}>, but raised in </TypedText><span className="home-place" tabIndex={0}><TypedText offset={29}>Alagoas</TypedText><img src={alagoas} alt="Map of Alagoas" /></span><TypedText offset={36}>, i am passionate about design, culture, food, criativity and accessible technologies that connect. Currently, i work as a UX/UI Designer at EDGE, working at the intersection between</TypedText></p>
