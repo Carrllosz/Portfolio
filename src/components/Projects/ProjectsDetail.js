@@ -85,7 +85,7 @@ function ProjectGallery({ blocks, title }) {
   const rows = [];
   for (let index = 0; index < blocks.length;) {
     const start = index;
-    const count = blocks[index].layout === "full" || blocks[index + 1]?.layout === "full" || index % 3 === 0 ? 1 : 2;
+    const count = blocks[index].layout === "pair" ? 2 : blocks[index].layout === "full" || blocks[index + 1]?.layout === "full" || index % 3 === 0 ? 1 : 2;
     const row = blocks.slice(index, index + count);
     rows.push(<div className={`case-gallery-row${row.length === 2 ? " is-pair" : ""}`} key={start}>{row.map((block, offset) => <Media key={start + offset} block={block} title={block.alt || `${title} — project detail ${start + offset + 1}`} />)}</div>);
     index += row.length;

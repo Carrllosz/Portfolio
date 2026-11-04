@@ -6,13 +6,9 @@ import moobiGuide from "../assets/moobiguide.mp4";
 import busRio from "../assets/bus_rio.mp4";
 import tremSp from "../assets/trem_sp.mp4";
 import moobi7 from "../assets/moobi7.png";
-import bradescohero from "../assets/bradescohero.mp4";
-import research from "../assets/research.png";
-import benchmarking from "../assets/benchmarking.png";
-import personas from "../assets/personas.png";
+import bradescohero from "../assets/bradescopubli.mp4";
 import fluxo from "../assets/Fluxo.png";
 import interacao from "../assets/interacao.png";
-import comecar from "../assets/comecar.png";
 import conversa from "../assets/conversa.png";
 import home from "../assets/home.png";
 
@@ -70,7 +66,7 @@ export const projects = {
   "bradesco": {
    title: "Bradesco",
    contextTitle: "A more accessible first step into banking",
-   services: ["UX/UI"],
+   services: ["UX/UI", "Campaign"],
    client: "Personal project",
 
   subtitle:
@@ -110,15 +106,16 @@ With this in mind, the project reimagines **Bradesco's onboarding and home exper
   hero: {
     type: "video",
     src: bradescohero,
+    interactive: true,
   },
 
     contentBlocks: [
-      { type: "research", src: research },
-      { type: "benchmarking", src: benchmarking },
-      { type: "personas", src: personas },
+      { type: "video", layout: "full", interactive: true, src: require("../assets/curtobradesco.mp4"), alt: "Bradesco — accessible banking in motion" },
+      { type: "video", layout: "pair", interactive: true, src: require("../assets/bradescofrases.mp4"), alt: "Bradesco — everyday accessibility messages" },
+      { type: "image", src: require("../assets/posterbradesco.png"), alt: "Bradesco — everyday accessibility campaign poster" },
+      { type: "image", layout: "full", src: require("../assets/bannerbradesco.png"), alt: "Bradesco — Made for everyone accessibility campaign banner" },
       { type: "fluxo", src: fluxo },
       { type: "interacao", src: interacao },
-      { type: "comecar", src: comecar },
       { type: "conversa", src: conversa },
             { type: "home", src: home },
     ],
@@ -128,12 +125,9 @@ With this in mind, the project reimagines **Bradesco's onboarding and home exper
 
 projects.moobi.contentBlocks.push(
   { type: "image", src: require("../assets/moobi.png"), alt: "Moobi — visual overview" },
-t  { type: "image", src: require("../assets/moobi-home-features.png"), alt: "Moobi — home screen features and accessible transit tools" },
+  { type: "image", src: require("../assets/moobi-home-features.png"), alt: "Moobi — home screen features and accessible transit tools" },
   { type: "video", layout: "full", src: require("../assets/onboardingmoobi.mp4"), alt: "Moobi — onboarding experience" },
   { type: "video", layout: "full", src: require("../assets/fluxorota.mp4"), alt: "Moobi — route planning flow" },
-);
-projects.bradesco.contentBlocks.push(
-  { type: "image", src: require("../assets/bradesco.png"), alt: "Bradesco — project presentation" },
 );
 
 projects.naia = {
