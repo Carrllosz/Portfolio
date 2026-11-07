@@ -14,6 +14,7 @@
 .home-disciplines > span:nth-child(2) { margin-right: 3.4em; }
 
 .home-slash { color: var(--color-red); }
+.portfolio-home .home-edge-name, .portfolio-home .home-edge-name .typed-letter { color: var(--color-black); }
 .home-navigation { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 0; z-index: 10; pointer-events: none; color: var(--color-black); font-family: var(--font-family); }
 .home-navigation button { pointer-events: auto; text-align: left; background: transparent; border: 0; padding: 0; color: inherit; }
 .home-wordmark { position: absolute; top: 3.1%; left: 2.65%; display: flex; flex-direction: column; line-height: 1; }

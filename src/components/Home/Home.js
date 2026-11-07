@@ -9,7 +9,7 @@ import "./Home.css";
 const showcase = [
   { type: "video", src: require("../../assets/moobi.mp4") },
   { type: "video", src: projects.naia.hero.src },
-  { type: "image", src: projects.caramelandia.hero.src },
+  { type: "image", src: projects.caramelandia.cover },
   { type: "image", src: require("../../assets/bradesco.png") },
 ];
 
@@ -119,11 +119,11 @@ const Home = () => {
       {showcase.map((item, index) => item.type === "video" ? <video key={item.src} ref={node => { mediaRefs.current[index] = node; }} className={`home-background${index === slide ? " is-active" : ""}`} src={item.src} muted={muted || index !== slide || !playing} playsInline preload="auto" onEnded={() => { if (index === slide) nextSlide(); }} aria-hidden="true" /> : <img key={item.src} className={`home-background${index === slide ? " is-active" : ""}`} src={item.src} alt="" aria-hidden="true" />)}
       <button className="home-video-surface" aria-label={playing ? "Pause background video" : "Play background video"} onClick={toggleVideo} tabIndex={-1} />
       <div className="home-biography">
-        <p><TypedText>Born in </TypedText><span className="home-place" tabIndex={0}><TypedText offset={8}>Bahia</TypedText><img src={bahia} alt="Map of Bahia" /></span><TypedText offset={13}>, but raised in </TypedText><span className="home-place" tabIndex={0}><TypedText offset={29}>Alagoas</TypedText><img src={alagoas} alt="Map of Alagoas" /></span><TypedText offset={36}>, i am passionate about design, culture, food, criativity and accessible technologies that connect. Currently, i work as a UX/UI Designer at EDGE, working at the intersection between</TypedText></p>
+        <p><TypedText>Born in </TypedText><span className="home-place" tabIndex={0}><TypedText offset={8}>Bahia</TypedText><img src={bahia} alt="Map of Bahia" /></span><TypedText offset={13}>, but raised in </TypedText><span className="home-place" tabIndex={0}><TypedText offset={29}>Alagoas</TypedText><img src={alagoas} alt="Map of Alagoas" /></span><TypedText offset={36}>, i am passionate about design, culture, food, criativity and accessible technologies that connect. Currently, i work as a UX/UI Designer at </TypedText><span className="home-edge-name"><TypedText offset={177}>edge - centro de inovação</TypedText></span><TypedText offset={202}>, working at the intersection between</TypedText></p>
         <div className="home-disciplines">
-          <span tabIndex={0} className="wave-trigger"><span className="home-slash"><TypedText offset={211}>/ </TypedText></span><TypedText offset={213}>strategy,</TypedText></span>
-          <span tabIndex={0} className="wave-trigger"><span className="home-slash"><TypedText offset={222}>/ </TypedText></span><TypedText offset={224}>experience e</TypedText></span>
-          <span tabIndex={0} className="wave-trigger"><span className="home-slash"><TypedText offset={236}>/ </TypedText></span><TypedText offset={238} final>innovation.</TypedText></span>
+          <span tabIndex={0} className="wave-trigger"><span className="home-slash"><TypedText offset={232}>/ </TypedText></span><TypedText offset={234}>strategy,</TypedText></span>
+          <span tabIndex={0} className="wave-trigger"><span className="home-slash"><TypedText offset={243}>/ </TypedText></span><TypedText offset={245}>experience e</TypedText></span>
+          <span tabIndex={0} className="wave-trigger"><span className="home-slash"><TypedText offset={257}>/ </TypedText></span><TypedText offset={259} final>innovation.</TypedText></span>
         </div>
       </div>
       <div ref={cursor} className={`home-play-cursor${pointerVisible ? " is-visible" : ""}`} aria-hidden="true"><PlayIcon paused={playing} /><span>{playing ? "Pause" : "Play"}</span></div>

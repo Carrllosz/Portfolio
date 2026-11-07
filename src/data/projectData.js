@@ -124,7 +124,6 @@ With this in mind, the project reimagines **Bradesco's onboarding and home exper
 };
 
 projects.moobi.contentBlocks.push(
-  { type: "image", src: require("../assets/moobi.png"), alt: "Moobi — visual overview" },
   { type: "image", src: require("../assets/moobi-home-features.png"), alt: "Moobi — home screen features and accessible transit tools" },
   { type: "video", layout: "full", src: require("../assets/onboardingmoobi.mp4"), alt: "Moobi — onboarding experience" },
   { type: "video", layout: "full", src: require("../assets/fluxorota.mp4"), alt: "Moobi — route planning flow" },
@@ -141,10 +140,20 @@ projects.naia = {
 };
 projects.caramelandia = {
   title: "Caramelândia",
-  contextTitle: "A sweeter digital experience",
-  comingSoon: true,
+  contextTitle: "Turning complex data into meaningful decisions",
+  comingSoon: false,
   subtitle: "UX/UI design for Caramelândia.",
+  description: `Built to simplify how businesses monitor performance and make decisions, the platform brings together data from multiple stores, sales channels, inventory, and sales trends into one intuitive experience. By combining performance analytics, risk detection, and demand forecasting, **BI Insights helps managers move beyond reactive analysis toward faster, smarter, and more confident decision-making.**`,
+  problem: `Managing a business across multiple stores and sales channels means dealing with an overwhelming amount of information. At Caramelândia, valuable operational data was already available, but scattered sources, manual processes, and disconnected reports made it difficult to understand performance, identify potential risks, and anticipate seasonal demand. **The challenge wasn't a lack of data, but the difficulty of turning that data into meaningful action.**
+
+**BI Insights was designed to bridge the gap between information and decision-making.** By consolidating business metrics, highlighting critical patterns, identifying inventory risks, and forecasting future demand, the platform aims to give decision-makers a clearer picture of their operations. More than a traditional analytics dashboard, the project explores how thoughtful product design can reduce complexity, empower teams, and turn everyday business intelligence into a strategic advantage.`,
   services: ["UX/UI"],
-  hero: { type: "image", src: require("../assets/caramelandia-cover.png"), alt: "Caramelândia — white lettering over colorful sweets" },
-  contentBlocks: [],
+  cover: require("../assets/caramelandia-cover.png"),
+  hero: { type: "video", interactive: true, src: require("../assets/dashboard-caramelandia.mp4"), alt: "Caramelândia — BI Insights dashboard overview" },
+  contentBlocks: [
+    { type: "image", layout: "full", src: require("../assets/login-caramelandia.png"), alt: "Caramelândia — BI Insights login screen" },
+    { type: "video", layout: "full", interactive: true, src: require("../assets/exportacao-caramelandia.mp4"), alt: "Caramelândia — data export flow" },
+    { type: "video", layout: "full", interactive: true, src: require("../assets/dashboards.mp4"), alt: "Caramelândia — performance dashboards" },
+    { type: "video", layout: "full", interactive: true, src: require("../assets/insights.mp4"), alt: "Caramelândia — business insights" },
+  ],
 };
