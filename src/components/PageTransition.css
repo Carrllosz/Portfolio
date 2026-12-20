@@ -3,6 +3,13 @@
 .page-curtain-reveal { transform: translateX(100%); transition: transform 1000ms cubic-bezier(.65, 0, .35, 1); pointer-events: auto; }
 .page-curtain-covered { transform: translateX(0); pointer-events: auto; }
 .page-curtain-idle { visibility: hidden; }
+.page-curtain-mask { display: none; }
+.page-mask-layer { position: fixed; inset: 0; width: 100%; height: 100svh; overflow: hidden; z-index: 100; background: var(--color-black); clip-path: inset(49% 49% 49% 49%); will-change: clip-path; }
+.page-detail-out { position: fixed; inset: 0; width: 100%; height: 100svh; overflow: hidden; background: var(--color-black); }
+.page-works-out .works-index-list { opacity: .12; transition: opacity 280ms ease; }
+.page-works-out .works-preview-stage { opacity: 0; transition: opacity 180ms ease; }
+.page-works-in .works-index-list { animation: works-return 900ms cubic-bezier(.65,0,.35,1) both; }
+@keyframes works-return { from { opacity: .12; } to { opacity: 1; } }
 .page-content-enter > main, .page-content-enter > section { animation: page-content-appear 1100ms cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes page-content-appear { from { opacity: .35; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } .page-content-enter { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } .page-content-enter, .page-works-in .works-index-list { animation: none; } .page-works-out .works-index-list, .page-works-out .works-preview-stage { transition: none; } }

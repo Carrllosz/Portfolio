@@ -1,16 +1,17 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import PageTransition from "./components/PageTransition";
 import Home from "./components/Home/Home";
 import Navbar from "./components/Navbar/Navbar";
 import Contact from "./components/Contact/Contact";
 import Profile from "./components/Profile/Profile";
-import Projects from "./components/Projects/Projects";
 import ProjectsDetail from "./components/Projects/ProjectsDetail";
+import InteractionSounds from "./components/InteractionSounds";
 
 
 function App() {
   return (
     <Router>
+      <InteractionSounds />
       <PageTransition>
       <Routes>
         {/* Página principal */}
@@ -24,7 +25,7 @@ function App() {
           }
         />
 
-        <Route path="/works" element={<><Navbar /><Projects /></>} />
+        <Route path="/works" element={<Navigate to="/" replace />} />
         <Route path="/contact" element={<><Navbar /><Contact /></>} />
         {/* Página de perfil separada */}
         <Route

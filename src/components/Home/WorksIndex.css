@@ -1,0 +1,53 @@
+.works-index-page { position: relative; width: 100%; height: 100svh; overflow: hidden; background: var(--color-white); color: var(--color-black); font-family: var(--font-family); }
+.portfolio-header.on-home.works-index-header { width: 100%; height: auto; min-width: 0; padding: 28px 2.65vw; }
+.works-index-header .portfolio-brand-row { justify-content: flex-end; }
+.portfolio-header.works-index-header .portfolio-brand-row .home-wordmark strong { font-size: var(--home-brand-size, 40px); }
+.portfolio-header.works-index-header .home-wordmark > span { font-size: calc(var(--home-brand-size, 40px) * .35); }
+.portfolio-header.on-home.works-index-header nav.home-menu { position: static; display: flex; width: max-content; max-width: 100%; justify-content: flex-end; flex-direction: row; align-items: center; transform: none; gap: 18px; margin-top: 20px; margin-left: auto; font-size: 14px; }
+.portfolio-header.on-home.works-index-header nav.home-menu a { min-height: 32px; min-width: 0; margin: 0; padding: 4px 0; white-space: nowrap; }
+.works-index-header nav.home-menu a[aria-current="page"], .works-index-header nav.home-menu a[aria-current="page"] .wave-letter { color: var(--color-red); }
+.works-index-viewport { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.works-index-list { list-style: none; margin: 0; padding: 0; }
+.works-index-item { position: absolute; top: 0; left: 0; transform-origin: left center; will-change: transform; }
+.works-index-name { position: relative; display: inline-flex; align-items: flex-start; gap: 5px; padding: 5px 0; border: 0; background: none; color: var(--color-black); font-family: inherit; font-size: clamp(46px, 6.8vw, 118px); line-height: 1; font-weight: 700; letter-spacing: -.055em; text-transform: uppercase; text-decoration: none; white-space: nowrap; pointer-events: auto; }
+.works-index-name > span { -webkit-text-stroke: 1px transparent; transition: color 240ms ease, -webkit-text-stroke-color 240ms ease; }
+.works-index-name sup { display: inline-grid; place-items: center; flex-shrink: 0; width: 1.95em; height: 1.95em; box-sizing: border-box; border: 1.7px solid currentColor; border-radius: 50%; background: transparent; margin-top: .05em; font-size: clamp(11px, 1vw, 17px); line-height: 1; font-weight: 700; letter-spacing: -.025em; color: var(--color-black); transition: color 240ms ease; }
+.works-index-item.is-active .works-index-name > span { color: transparent; -webkit-text-stroke-color: var(--color-red); }
+.works-index-item.is-active .works-index-name sup { color: var(--color-red); }
+.works-index-item.is-unreleased .works-index-name, .works-index-item.is-unreleased .works-index-name sup { color: #aaa; }
+.index-coming-soon { position: absolute; top: 100%; left: .2em; color: #717171; font-size: 12px; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; opacity: 0; transition: opacity 200ms ease; }
+.is-unreleased .works-index-name:hover .index-coming-soon, .is-unreleased .works-index-name:focus-visible .index-coming-soon { opacity: 1; }
+.works-index-name:focus-visible { outline: 2px solid var(--color-red); outline-offset: 8px; }
+.works-preview-stage { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.index-previews { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 260ms ease, visibility 0s 260ms; pointer-events: none; }
+.index-previews.is-visible { opacity: 1; visibility: visible; transition: opacity 260ms ease, visibility 0s; }
+.index-preview { position: absolute; display: flex; align-items: center; justify-content: center; transform: translate3d(0, 25px, 0) scale(.96); transition: transform 700ms cubic-bezier(.22,1,.36,1); }
+.index-previews.is-visible .index-preview { transform: translate3d(0,0,0) scale(1); animation: index-media-enter 420ms cubic-bezier(.22,1,.36,1) both; }
+.index-preview-1 { left: 40%; top: 25%; width: 55%; height: 48%; }
+@keyframes index-media-enter { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.96); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+.index-preview img, .index-preview video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.index-filters { position: fixed; z-index: 51; right: 2.65vw; bottom: 28px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.index-filters button { border: 0; padding: 3px 0 3px 12px; background: none; color: #717171; font: 14px/1.35 var(--font-family); }
+.index-filters button.is-selected { color: var(--color-red); }
+.index-filters button:focus-visible { outline: 2px solid var(--color-red); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .works-index-page { height: auto; min-height: 100svh; overflow: visible; padding: 190px 22px 36px; box-sizing: border-box; }
+  .portfolio-header.on-home.works-index-header { padding: 26px 22px 12px; background: var(--color-white); }
+  .portfolio-header.on-home.works-index-header nav.home-menu { display: flex; gap: 14px; margin-top: 16px; }
+  .works-index-viewport { position: relative; inset: auto; overflow: visible; }
+  .works-index-item { position: relative; transform: none !important; visibility: visible !important; margin-bottom: 12px; will-change: auto; }
+  .works-index-name { font-size: clamp(29px, 8.1vw, 56px); gap: 5px; padding: 4px 0; }
+  .works-index-name sup { font-size: 11px; }
+  .works-index-item:nth-child(2n) .works-index-name { margin-left: 10px; }
+  .index-mobile-preview { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms cubic-bezier(.22,1,.36,1); }
+  .index-mobile-preview.is-open { grid-template-rows: 1fr; }
+  .index-mobile-preview .index-previews { position: relative; min-height: 0; overflow: hidden; display: flex; gap: 10px; align-items: center; }
+  .index-mobile-preview .index-preview { position: relative; left: auto; top: auto; width: 100%; height: auto; min-width: 0; margin: 12px 0; }
+  .index-mobile-preview img, .index-mobile-preview video { width: 100%; max-height: 42svh; }
+  .index-filters { position: relative; right: auto; bottom: auto; margin-top: 28px; align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+  .index-filters button { min-height: 40px; padding: 4px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .index-previews, .index-preview, .works-index-name > span, .index-mobile-preview { transition: none; }
+  .index-preview, .index-previews.is-visible .index-preview { transform: none; animation: none; }
+}

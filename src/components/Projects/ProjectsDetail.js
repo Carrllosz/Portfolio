@@ -1,9 +1,12 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { projects } from "../../data/projectData";
 import WaveText from "../WaveText";
 import PortfolioClock from "../PortfolioClock";
+import { works } from "./Projects";
+import { preloadProject, routeMotion } from "../routeMotion";
 import "../DarkPages.css";
+import "./ProjectsDetail.css";
 
 function Reveal({ children, className = "" }) {
   const element = useRef(null);
@@ -26,32 +29,38 @@ function Reveal({ children, className = "" }) {
 function Media({ block, title, hero }) {
   const video = useRef(null);
   const manuallyMuted = useRef(false);
+  const manuallyPaused = useRef(false);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const media = video.current;
-    if (!media || !block?.interactive) return;
+    if (!media || block?.type !== "video") return;
     let visible = false;
+    let audioVisible = false;
     let disposed = false;
     const syncAudio = async () => {
-      const audible = visible && !document.hidden && !manuallyMuted.current;
+      const audible = Boolean(block.interactive) && audioVisible && !document.hidden && !manuallyMuted.current && !routeMotion.active;
       media.muted = !audible;
       setMuted(!audible);
-      if (audible && !media.paused) {
+      if (!visible || document.hidden) { media.pause(); return; }
+      if (!manuallyPaused.current) {
         try { await media.play(); } catch {
-          if (!disposed) { media.muted = true; setMuted(true); media.play().catch(() => {}); }
+          if (!disposed && visible && !manuallyPaused.current && !document.hidden) { media.muted = true; setMuted(true); media.play().catch(() => {}); }
         }
       }
     };
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .5;
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      audioVisible = visible && entry.intersectionRatio >= .5;
       syncAudio();
     }, { threshold: [0, .5, 1] });
     observer.observe(media);
     document.addEventListener("visibilitychange", syncAudio);
     document.addEventListener("pointerdown", syncAudio);
     document.addEventListener("keydown", syncAudio);
+    window.addEventListener("portfolio-transition-start", syncAudio);
+    window.addEventListener("portfolio-page-ready", syncAudio);
     return () => {
       disposed = true;
       observer.disconnect();
@@ -59,14 +68,17 @@ function Media({ block, title, hero }) {
       document.removeEventListener("visibilitychange", syncAudio);
       document.removeEventListener("pointerdown", syncAudio);
       document.removeEventListener("keydown", syncAudio);
+      window.removeEventListener("portfolio-transition-start", syncAudio);
+      window.removeEventListener("portfolio-page-ready", syncAudio);
     };
-  }, [block?.interactive, block?.src]);
+  }, [block?.interactive, block?.src, block?.type]);
   if (!block?.src) return null;
   const toggleVideo = async () => {
     if (!video.current) return;
     if (video.current.paused) {
+      manuallyPaused.current = false;
       try { await video.current.play(); } catch { setPlaying(false); }
-    } else video.current.pause();
+    } else { manuallyPaused.current = true; video.current.pause(); }
   };
   return <div className={`case-media${hero ? " case-hero" : ""}`}>
     {block.type === "video" ? <video ref={video} src={block.src} autoPlay muted={muted} loop playsInline controls={false} disablePictureInPicture disableRemotePlayback tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onVolumeChange={() => setMuted(video.current?.muted ?? true)} onTimeUpdate={() => { const media = video.current; setProgress(media?.duration ? media.currentTime / media.duration : 0); }} onContextMenu={event => event.preventDefault()} aria-label={title} /> : <img src={block.src} alt={title} loading={hero ? "eager" : "lazy"} />}
@@ -99,37 +111,98 @@ function ProjectSummary({ text }) {
   return <div className="case-summary"><RichParagraphs text={text} /></div>;
 }
 
-function ProjectGallery({ blocks, title }) {
+function ProjectGallery({ blocks, title, offset = 0 }) {
   const rows = [];
   for (let index = 0; index < blocks.length;) {
     const start = index;
-    const count = blocks[index].layout === "pair" ? 2 : blocks[index].layout === "full" || blocks[index + 1]?.layout === "full" || index % 3 === 0 ? 1 : 2;
+    const count = blocks[index].layout === "pair" && blocks[index + 1]?.layout !== "full" ? 2 : blocks[index].layout === "full" || blocks[index + 1]?.layout === "full" || (index + offset) % 3 === 0 ? 1 : 2;
     const row = blocks.slice(index, index + count);
-    rows.push(<Reveal className={`case-gallery-row${row.length === 2 ? " is-pair" : ""}`} key={start}>{row.map((block, offset) => <Media key={start + offset} block={block} title={block.alt || `${title} — project detail ${start + offset + 1}`} />)}</Reveal>);
+    rows.push(<Reveal className={`case-gallery-row${row.length === 2 ? " is-pair" : " is-full"}${rows.length % 2 ? " is-offset" : ""}`} key={start}>{row.map((block, offset) => <div className="case-gallery-piece" key={start + offset}><Media block={block} title={block.alt || `${title} — project detail ${start + offset + 1}`} />{block.caption && <p className="case-caption">{block.caption}</p>}</div>)}</Reveal>);
     index += row.length;
   }
   return <section className="case-gallery" aria-label={`${title} — project gallery`}>{rows}</section>;
 }
-function ProjectNavigation({ currentId }) {
-  const ids = Object.keys(projects).filter(id => !projects[id].comingSoon);
-  const index = ids.indexOf(currentId);
-  return <nav className="case-project-navigation" aria-label="Project navigation">{[
-    { id: ids[index - 1], label: "Previous project", direction: "previous" },
-    { id: ids[index + 1], label: "Next project", direction: "next" },
-  ].map(item => {
-    const arrow = <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.direction === "previous" ? "M19 12H5m7-7-7 7 7 7" : "M5 12h14m-7-7 7 7-7 7"} /></svg>;
-    const content = <>{arrow}<span className="case-navigation-label"><WaveText>{item.label.toUpperCase()}</WaveText></span></>;
-    return item.id ? <Link key={item.direction} className={`case-project-step wave-trigger is-${item.direction}`} to={`/projects/${item.id}`}>{content}</Link> : <button key={item.direction} type="button" className={`case-project-step is-${item.direction}`} disabled>{content}</button>;
-  })}</nav>;
+
+const availableProjects = works.filter(work => projects[work.id] && !projects[work.id].comingSoon);
+const projectNumber = id => String(works.findIndex(work => work.id === id) + 1).padStart(2, "0");
+
+function FittedTitle({ title, as: Tag = "h1", className = "" }) {
+  const container = useRef(null);
+  const measure = useRef(null);
+  const letters = useRef(null);
+  useLayoutEffect(() => {
+    const node = container.current;
+    let width = -1, height = -1, disposed = false;
+    const fit = (force = false) => {
+      if (disposed || !node || !measure.current || !letters.current) return;
+      if (!force && width === node.clientWidth && height === window.innerHeight) return;
+      width = node.clientWidth; height = window.innerHeight;
+      const natural = measure.current.getBoundingClientRect().width;
+      if (natural) letters.current.style.fontSize = `${Math.min(width / natural * 100, height * .33)}px`;
+    };
+    fit(true);
+    const resize = () => fit();
+    const observer = new ResizeObserver(resize); observer.observe(node);
+    window.addEventListener("resize", resize);
+    document.fonts?.ready.then(() => fit(true));
+    return () => { disposed = true; observer.disconnect(); window.removeEventListener("resize", resize); };
+  }, [title]);
+  return <Tag ref={container} className={`case-fitted-title ${className}`} aria-label={title.toUpperCase()}>
+    <span className="case-title-measure" ref={measure} aria-hidden="true">{Array.from(title.toUpperCase()).map((letter, index) => <span key={index}>{letter === " " ? "\u00a0" : letter}</span>)}</span>
+    <span className="case-title-letters" ref={letters} aria-hidden="true">{Array.from(title.toUpperCase()).map((letter, index) => <span key={index}>{letter === " " ? "\u00a0" : letter}</span>)}</span>
+  </Tag>;
+}
+
+function SideNavigation({ previous, next }) {
+  return <nav className="case-side-navigation" aria-label="Project navigation">{[
+    { project: previous, direction: "previous", label: "Previous project" },
+    { project: next, direction: "next", label: "Next project" },
+  ].map(({ project, direction, label }) => <Link key={direction} className={`case-side-link is-${direction}`} to={`/projects/${project.id}`} aria-label={`${label}: ${project.title}`} onPointerEnter={() => preloadProject(project.id)} onFocus={() => preloadProject(project.id)}>
+    <span className="case-side-direction">{direction === "previous" ? "←" : "→"}</span><span className="case-side-name"><b>{projectNumber(project.id)}</b> {project.title.toUpperCase()}</span>
+  </Link>)}</nav>;
+}
+
+function NextProject({ project }) {
+  const data = projects[project.id];
+  const image = data.contentBlocks?.find(block => block.type !== "video") || (data.hero?.type === "image" ? data.hero : null);
+  return <section className="case-next-section" aria-label="Continue exploring">
+    <Link className="case-next-project" to={`/projects/${project.id}`} onPointerEnter={() => preloadProject(project.id)} onFocus={() => preloadProject(project.id)}>
+      <div className="case-next-meta"><span>NEXT PROJECT</span><span>{projectNumber(project.id)} <span className="home-slash">/</span> {project.categories.join(", ")}</span><span aria-hidden="true">↗</span></div>
+      {image && <div className="case-next-visual"><img src={image.src} alt={`${project.title} — preview`} loading="lazy" /></div>}
+      <FittedTitle title={project.title} as="h2" />
+    </Link>
+  </section>;
 }
 export default function ProjectsDetail() {
   const { id } = useParams();
   const project = projects[id];
-  if (project?.comingSoon) return <Navigate to="/works" replace />;
+  if (project?.comingSoon) return <Navigate to="/" replace />;
   if (!project) return <main className="case-page dark-page"><h1>Project not found</h1></main>;
   const blocks = project.contentBlocks || [];
-  return <main className="case-page dark-page">
-    <header className="case-opening"><Link to="/works" className="case-back-button wave-trigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7" /></svg><WaveText>Back</WaveText></Link><h1>{project.title.toUpperCase()}{project.year && <span className="dark-muted"> {project.year}</span>}</h1><ProjectSummary text={project.description || project.subtitle} /><dl className="case-facts"><div><dt>CLIENTS</dt><dd>{project.client || project.title.toUpperCase()}</dd></div><div><dt>SERVICE</dt><dd>{project.services?.length ? project.services.join(", ") : project.service || "UX/UI"}</dd></div></dl>{project.team?.length > 0 && <section className="case-team"><h2>TEAM</h2>{project.team.map(member => <p key={member.name}>{member.role} <span className="home-slash">/ </span>{member.name}</p>)}</section>}</header>
-    <article className="case-content" aria-label={`${project.title} case study`}><Reveal><Media block={project.hero} title={`${project.title} — overview`} hero /></Reveal><Reveal><Narrative title={project.contextTitle || project.title} text={project.problem || project.subtitle} /></Reveal><ProjectGallery blocks={blocks} title={project.title} /><ProjectNavigation currentId={id} /></article><PortfolioClock />
+  const index = availableProjects.findIndex(work => work.id === id);
+  const previous = availableProjects[(index - 1 + availableProjects.length) % availableProjects.length];
+  const next = availableProjects[(index + 1) % availableProjects.length];
+  const overviewImage = blocks[0]?.type !== "video" ? blocks[0] : null;
+  const galleryBlocks = blocks.filter(block => block !== overviewImage);
+  return <main className="case-page case-editorial dark-page" key={id}>
+    <Link to="/" className="case-all-works wave-trigger"><span aria-hidden="true">←</span> <WaveText>ALL WORKS</WaveText></Link>
+    <SideNavigation previous={previous} next={next} />
+    <header className="case-editorial-opening">
+      <div className="case-opening-info"><span className="case-project-number" aria-label={`Project ${projectNumber(id)}`}>{projectNumber(id)}</span><p className="case-concept">{project.contextTitle}</p>
+        <dl className="case-opening-facts">{project.client && <div><dt>{project.client === "Personal project" ? "PROJECT" : "CLIENT"}</dt><dd>{project.client}</dd></div>}<div><dt>SERVICES</dt><dd>{project.services?.join(" / ") || project.service}</dd></div>{project.year && <div><dt>YEAR</dt><dd>{project.year}</dd></div>}</dl>
+      </div>
+      <div className="case-opening-visual"><Media block={project.hero} title={project.hero?.alt || `${project.title} — overview`} hero /></div>
+      <FittedTitle title={project.title} />
+    </header>
+    <article className="case-content" aria-label={`${project.title} case study`}>
+      <Reveal><section className={`case-overview${overviewImage ? " has-image" : ""}`} aria-label="Project overview">
+        {overviewImage && <Media block={overviewImage} title={overviewImage.alt || `${project.title} — project overview`} />}
+        <div className="case-overview-copy"><h2>Overview</h2><ProjectSummary text={project.description || project.subtitle} />{project.link && <a className="case-original-link" href={project.link} target="_blank" rel="noopener noreferrer">VIEW FULL CASE <span aria-hidden="true">↗</span></a>}{project.team?.length > 0 && <section className="case-team"><h3>TEAM</h3>{project.team.map(member => <p key={member.name}>{member.role} <span className="home-slash">/ </span>{member.name}</p>)}</section>}</div>
+      </section></Reveal>
+      {project.problem && <Reveal><Narrative title="Context & challenge" text={project.problem} /></Reveal>}
+      <ProjectGallery blocks={galleryBlocks} title={project.title} offset={overviewImage ? 1 : 0} />
+      <Reveal><NextProject project={next} /></Reveal>
+    </article>
+    <footer className="case-editorial-footer"><Link to="/">← ALL WORKS</Link><PortfolioClock className="case-editorial-clock" /></footer>
   </main>;
 }

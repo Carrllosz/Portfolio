@@ -152,7 +152,6 @@ projects.caramelandia = {
   hero: { type: "video", interactive: true, src: require("../assets/dashboard-caramelandia.mp4"), alt: "Caramelândia — BI Insights dashboard overview" },
   contentBlocks: [
     { type: "image", layout: "full", src: require("../assets/login-caramelandia.png"), alt: "Caramelândia — BI Insights login screen" },
-    { type: "video", layout: "full", interactive: true, src: require("../assets/exportacao-caramelandia.mp4"), alt: "Caramelândia — data export flow" },
     { type: "video", layout: "full", interactive: true, src: require("../assets/dashboards.mp4"), alt: "Caramelândia — performance dashboards" },
     { type: "video", layout: "full", interactive: true, src: require("../assets/insights.mp4"), alt: "Caramelândia — business insights" },
   ],
