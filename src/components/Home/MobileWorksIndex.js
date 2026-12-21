@@ -223,7 +223,7 @@ export default function MobileWorksIndex() {
         <Link to={`/projects/${current.project.id}`} className="works-mobile-media-link" draggable={false} tabIndex={mediaReady ? 0 : -1} aria-label={`View project: ${current.project.title}`}><PreviewMedia key={`${current.project.id}-${current.index}`} source={current.source} playing={mediaReady && !filterOpen} title={`${current.project.title} — preview ${current.index + 1}`} /></Link>
       </div>}
       {!current && selected?.comingSoon && <p className="works-mobile-coming" role="status">Coming soon.</p>}
-      {selected && !selected.comingSoon && <div className="works-mobile-preview-controls"><button type="button" aria-label="Previous preview" onClick={() => cycleMedia(-1)}>←</button><Link to={`/projects/${selected.id}`} aria-disabled={!mediaReady} tabIndex={mediaReady ? 0 : -1}>View project <span aria-hidden="true">↗</span></Link><button type="button" aria-label="Next preview" onClick={() => cycleMedia(1)}>→</button></div>}
+      {selected && !selected.comingSoon && <div className="works-mobile-preview-controls"><button type="button" aria-label="Previous preview" onClick={() => cycleMedia(-1)}>←</button><Link to={`/projects/${selected.id}`} aria-disabled={!mediaReady} tabIndex={mediaReady ? 0 : -1}>View project</Link><button type="button" aria-label="Next preview" onClick={() => cycleMedia(1)}>→</button></div>}
     </section>
 
     <p className="works-mobile-status" aria-live="polite">{selected?.title}{selected?.comingSoon ? ". Coming soon." : selection ? `. Preview ${selection.index + 1} of ${media[selectedId]?.length}.` : ""}</p>

@@ -7,7 +7,7 @@
 .portfolio-header.on-about nav.home-menu a[aria-current="page"], .portfolio-header.on-about nav.home-menu a[aria-current="page"] .wave-letter { color: var(--color-red); }
 .about-hero { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, .4fr); gap: clamp(30px, 5vw, 90px); align-items: start; min-height: 100svh; padding: 160px 0 40px; box-sizing: border-box; }
 .about-hero-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.about-hero-title { margin: 0; font-size: clamp(64px, 7.8vw, 136px); font-weight: 800; line-height: .92; letter-spacing: -.07em; }
+.about-hero-title { margin: -.18em 0 0; padding: .18em 0 .06em; font-size: clamp(64px, 7.8vw, 136px); font-weight: 800; line-height: .92; letter-spacing: -.07em; }
 .about-hero-title > span { display: block; }
 .about-positioning { max-width: 30ch; margin: 0; color: var(--color-white); font-size: clamp(22px, 2.1vw, 34px); line-height: 1.12; letter-spacing: -.035em; }
 .about-biography { max-width: 76ch; font-size: clamp(14px, 1.04vw, 17px); line-height: 1.42; color: #bcbcbc; text-align: left; }
@@ -29,12 +29,14 @@
 .about-manifesto { padding: clamp(85px, 12vw, 210px) 0 clamp(90px, 12vw, 220px); }
 .about-manifesto > .about-reveal:nth-child(2) { margin-left: 6vw; }
 .about-manifesto > .about-reveal:nth-child(3) { margin-left: 12vw; }
-.about-editorial .about-manifesto h2 { display: flex; align-items: baseline; gap: .1em; margin: 0; padding: .06em 0; color: var(--color-white); font-size: clamp(30px, 9.8vw, 174px); font-weight: 800; line-height: .98; letter-spacing: -.065em; }
+.about-editorial .about-manifesto h2 { display: flex; align-items: baseline; gap: .1em; margin: 0; padding: .06em 0; color: var(--color-white); font-size: clamp(30px, 9.8vw, 174px); font-weight: 800; line-height: .98; letter-spacing: -.065em; transition: color 350ms cubic-bezier(.22,1,.36,1); }
+.about-editorial .about-manifesto h2:hover { color: var(--color-red); }
 .about-manifesto .home-slash { font-weight: 400; }
 .about-history { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr) minmax(0, .9fr); gap: clamp(26px, 5vw, 90px); padding-bottom: 80px; }
 .about-history-column { border-top: 1px solid rgb(255 255 255 / 24%); }
 .about-editorial .about-history h2 { margin: 0; padding: 24px 0 30px; color: var(--color-white); font-size: clamp(25px, 2.6vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
 .about-history-entry { padding: 20px 0 26px; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+.about-work-experience .about-history-entry:last-child { border-bottom: 0; }
 .about-history-entry h3 { margin: 0; font-size: clamp(18px, 1.5vw, 25px); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; }
 .about-history-entry p { margin: 7px 0 0; }
 .about-institution { color: var(--color-gray); font-size: 16px; line-height: 1.35; }
@@ -45,8 +47,6 @@
 .about-talk .about-contact-links { align-items: center; justify-content: space-between; }
 .about-talk .about-email-row > a { font-size: clamp(18px, 3.2vw, 52px); line-height: 1.2; letter-spacing: -.035em; }
 .about-talk .about-email-row { max-width: 100%; }
-.about-editorial .about-back-works { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 72px; color: var(--color-gray); font-size: 12px; }
-.about-back-works > span:first-child { color: var(--color-red); }
 .about-reveal { min-width: 0; }
 .about-reveal-content { opacity: 0; transform: translate3d(0, 20px, 0); transition: opacity 700ms ease, transform 900ms cubic-bezier(.22,1,.36,1); }
 .about-reveal.has-mask > .about-reveal-content { clip-path: inset(0 0 100% 0); transition: clip-path 900ms cubic-bezier(.65,0,.35,1), opacity 700ms ease, transform 900ms cubic-bezier(.22,1,.36,1); }
@@ -86,9 +86,8 @@
   .about-editorial .about-talk h2 { margin-bottom: 24px; }
   .about-talk .about-contact-links { align-items: flex-start; flex-direction: column; gap: 12px; }
   .about-talk .about-email-row > a { font-size: clamp(17px, 5.1vw, 32px); }
-  .about-editorial .about-back-works { margin-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-reveal > .about-reveal-content, .about-reveal.has-mask > .about-reveal-content { opacity: 1; transform: none; clip-path: none; transition: none; }
-  .about-editorial .about-portrait img { transition: none; }
+  .about-editorial .about-portrait img, .about-editorial .about-manifesto h2 { transition: none; }
 }

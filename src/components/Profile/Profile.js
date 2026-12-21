@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import EdgeLink from "../EdgeLink";
 import GreetingPortrait from "./GreetingPortrait";
 import EmailContact from "./EmailContact";
@@ -47,11 +46,11 @@ export default function Profile() {
     <section className="about-manifesto" aria-label="Strategy, experience and innovation">{["STRATEGY", "EXPERIENCE", "INNOVATION"].map(word => <AboutReveal mask key={word}><h2><span className="home-slash" aria-hidden="true">/</span><span>{word}</span></h2></AboutReveal>)}</section>
 
     <section className="about-history" aria-label="Professional and academic journey">
-      <AboutReveal><section className="about-history-column"><h2>Work Experience</h2>{experience.map(([title, organization, start, end]) => <Entry key={organization} {...{title, organization, start, end}} />)}</section></AboutReveal>
+      <AboutReveal><section className="about-history-column about-work-experience"><h2>Work Experience</h2>{experience.map(([title, organization, start, end]) => <Entry key={organization} {...{title, organization, start, end}} />)}</section></AboutReveal>
       <AboutReveal><section className="about-history-column"><h2>Education</h2><Entry title="computer science" organization="ufal" qualification="undergraduate degree" /><Entry title="ux e design de produtos digitais" organization="puc minas" qualification="postgraduate degree" /></section></AboutReveal>
       <AboutReveal><section className="about-history-column"><h2>Recognition</h2><Entry title="festival curicaca" organization="ABDI" start="11 october 2025" /></section></AboutReveal>
     </section>
 
-    <section className="about-talk" aria-label="Get in touch"><AboutReveal mask><h2>LET’S TALK.</h2></AboutReveal><AboutReveal><ContactLinks /><Link className="about-back-works wave-trigger" to="/"><span aria-hidden="true">← </span><WaveText>ALL WORKS</WaveText></Link></AboutReveal></section>
+    <section className="about-talk" aria-label="Get in touch"><AboutReveal mask><h2>LET’S TALK.</h2></AboutReveal><AboutReveal><ContactLinks /></AboutReveal></section>
   </main>;
 }

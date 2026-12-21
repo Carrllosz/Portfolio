@@ -59,7 +59,6 @@
 .case-next-section { padding: clamp(100px, 14vw, 240px) 0 24px; }
 .case-next-project { display: block; }
 .case-next-meta { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; }
-.case-next-meta > span:last-child { color: var(--color-red); font-size: 40px; line-height: 1; }
 .case-next-visual { width: 46%; margin: 38px 0 40px auto; }
 .case-next-visual img { display: block; width: 100%; height: auto; max-height: 48svh; object-fit: contain; object-position: right; }
 .case-next-project .case-title-letters { transition: color 350ms ease; }

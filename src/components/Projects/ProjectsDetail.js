@@ -167,7 +167,7 @@ function NextProject({ project }) {
   const image = data.contentBlocks?.find(block => block.type !== "video") || (data.hero?.type === "image" ? data.hero : null);
   return <section className="case-next-section" aria-label="Continue exploring">
     <Link className="case-next-project" to={`/projects/${project.id}`} onPointerEnter={() => preloadProject(project.id)} onFocus={() => preloadProject(project.id)}>
-      <div className="case-next-meta"><span>NEXT PROJECT</span><span>{projectNumber(project.id)} <span className="home-slash">/</span> {project.categories.join(", ")}</span><span aria-hidden="true">↗</span></div>
+      <div className="case-next-meta"><span>NEXT PROJECT</span><span>{projectNumber(project.id)} <span className="home-slash">/</span> {project.categories.join(", ")}</span></div>
       {image && <div className="case-next-visual"><img src={image.src} alt={`${project.title} — preview`} loading="lazy" /></div>}
       <FittedTitle title={project.title} as="h2" />
     </Link>

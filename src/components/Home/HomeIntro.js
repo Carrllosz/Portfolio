@@ -48,7 +48,7 @@ export default function HomeIntro({ target, onComplete }) {
     return () => { cancelled = true; timers.forEach(clearTimeout); animation?.cancel(); };
   }, [target, onComplete]);
   return <div className="home-opening" role="status" aria-label="João dos Anjos">
-    <div className="intro-floating-cards" aria-hidden="true">{floatingCards.map((card, index) => <div key={card.image} className="intro-floating-card" style={{ left: card.x, top: card.y, width: card.w, height: card.h, "--drift-x": card.dx, "--drift-y": card.dy, "--float-delay": `${index * 65}ms` }}><img src={card.image} alt="" /></div>)}</div>
+    <div className="intro-floating-cards" aria-hidden="true">{floatingCards.map((card, index) => <div key={card.image} className="intro-floating-card" style={{ left: card.x, top: card.y, "--card-width": card.w, "--card-height": card.h, "--drift-x": card.dx, "--drift-y": card.dy, "--float-delay": `${index * 65}ms` }}><img src={card.image} alt="" /></div>)}</div>
     <div ref={mark} className="home-opening-mark" aria-hidden="true"><span className="intro-given-name">{"JOÃO".slice(0, givenLetters)}{givenLetters > 0 && letters === 0 && <span className="intro-given-caret">|</span>}</span><strong>{"DOS ANJOS".slice(0, letters)}{letters > 0 && !slash && <span className={`intro-typing-caret${cursorAtStart ? " is-at-start" : ""}`}>|</span>}<i className={slash ? "intro-slash is-typed" : "intro-slash"}>/</i></strong></div>
   </div>;
 }
