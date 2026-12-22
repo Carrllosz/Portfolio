@@ -10,7 +10,7 @@ export const works = [
   { id: "moobi", ratio: 1.4, title: "Moobi", description: "More human urban mobility.", video: require("../../assets/moobi.mp4"), categories: projects.moobi.services },
   { id: "bradesco", ratio: .96, title: "Bradesco", description: "Accessible digital banking for everyone.", video: projects.bradesco.contentBlocks.find(block => block.type === "video").src, categories: projects.bradesco.services },
   { id: "caramelandia", ratio: .9, title: "Caramelândia", description: projects.caramelandia.subtitle, image: require("../../assets/login-caramelandia.png"), categories: projects.caramelandia.services },
-  { id: "naia", ratio: 1.3, position: "50% 28%", title: "NAIA", description: projects.naia.subtitle, video: projects.naia.hero.src, categories: projects.naia.services },
+  { id: "naia", ratio: 1.3, position: "50% 60%", title: projects.naia.title, description: projects.naia.subtitle, image: projects.naia.cover, categories: projects.naia.services },
 ];
 export function WorkCard({ project, active, setActive }) {
   const comingSoon = Boolean(projects[project.id].comingSoon);

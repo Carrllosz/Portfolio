@@ -50,6 +50,7 @@
 .case-gallery-row.is-pair.is-offset .case-gallery-piece:first-child { margin-top: 0; }
 .case-gallery-row.is-pair.is-offset .case-gallery-piece:last-child { margin-top: 12vw; }
 .case-editorial .case-gallery-row.is-full.is-offset { padding-left: 16%; padding-right: 4%; }
+.case-editorial .case-gallery-row.is-full.is-full-bleed { margin-inline: calc(-1 * var(--case-gutter)); padding-inline: 0; }
 .case-gallery-piece { min-width: 0; }
 .case-editorial .case-gallery .case-media { display: block; aspect-ratio: auto; }
 .case-editorial .case-gallery .case-media img, .case-editorial .case-gallery .case-media video { width: 100%; height: auto; object-fit: contain; }

@@ -130,13 +130,25 @@ projects.moobi.contentBlocks.push(
 );
 
 projects.naia = {
-  title: "NAIA",
-  contextTitle: "A new space for creative work",
-  comingSoon: true,
-  subtitle: "UX/UI design for NAIA.",
+  title: "NAIA v1",
+  contextTitle: "From human requests to intelligent execution",
+  comingSoon: false,
+  subtitle: "AI-powered orchestration for everyday operations.",
+  description: `NAIA is an AI-powered orchestration platform designed to simplify how organizations create, manage, and execute operational requests. By combining intelligent agents, automated workflows, business rules, and human oversight, the platform transforms unstructured requests into clear, actionable, and traceable processes. Initially focused on marketing operations, NAIA aims to reduce repetitive work, improve collaboration, and make everyday operations more efficient and scalable.`,
+  contextHeading: "Context",
+  problem: `Managing internal requests across teams often means dealing with fragmented communication, incomplete briefs, unclear priorities, and repetitive tasks. In marketing operations, these challenges lead to unnecessary rework, delays, and limited visibility into the progress of requests. **The challenge wasn't simply automating tasks, but bringing structure, clarity, and predictability to the way work happens.**
+
+**NAIA was designed to bridge the gap between human requests and intelligent execution.** By combining AI-assisted briefing, customizable agents, automated workflows, and human validation, the platform aims to simplify the entire journey from request to delivery. More than an AI-powered automation tool, the project explores how thoughtful product design can make artificial intelligence more accessible, empower teams, and build more organized, transparent, and scalable operations without compromising human control.`,
   services: ["UX/UI"],
-  hero: { type: "video", src: require("../assets/naia.mp4"), alt: "NAIA — platform in motion" },
-  contentBlocks: [],
+  cover: require("../assets/naia-workspace.jpg"),
+  hero: { type: "video", interactive: true, src: require("../assets/naia-onboarding.mov"), alt: "NAIA — onboarding experience" },
+  contentBlocks: [
+    { type: "image", src: require("../assets/naia-workspace.jpg"), alt: "NAIA — orchestration platform displayed on a laptop in a sunlit workspace" },
+    { type: "image", layout: "full", fullBleed: true, src: require("../assets/naia-request-views.jpg"), alt: "NAIA — operational requests in list and kanban views" },
+    { type: "image", layout: "full", fullBleed: true, src: require("../assets/naia-request-flow.jpg"), alt: "NAIA — AI-assisted request creation, briefing review and confirmation flow" },
+    { type: "video", layout: "full", interactive: true, src: require("../assets/naia-request.mp4"), alt: "NAIA — creating and managing an operational request" },
+    { type: "image", layout: "full", fullBleed: true, src: require("../assets/naia-request-details.jpg"), alt: "NAIA — request details, status tracking, conversation and creative deliverables" },
+  ],
 };
 projects.caramelandia = {
   title: "Caramelândia",

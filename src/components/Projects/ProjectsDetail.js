@@ -117,7 +117,7 @@ function ProjectGallery({ blocks, title, offset = 0 }) {
     const start = index;
     const count = blocks[index].layout === "pair" && blocks[index + 1]?.layout !== "full" ? 2 : blocks[index].layout === "full" || blocks[index + 1]?.layout === "full" || (index + offset) % 3 === 0 ? 1 : 2;
     const row = blocks.slice(index, index + count);
-    rows.push(<Reveal className={`case-gallery-row${row.length === 2 ? " is-pair" : " is-full"}${rows.length % 2 ? " is-offset" : ""}`} key={start}>{row.map((block, offset) => <div className="case-gallery-piece" key={start + offset}><Media block={block} title={block.alt || `${title} — project detail ${start + offset + 1}`} />{block.caption && <p className="case-caption">{block.caption}</p>}</div>)}</Reveal>);
+    rows.push(<Reveal className={`case-gallery-row${row.length === 2 ? " is-pair" : " is-full"}${rows.length % 2 ? " is-offset" : ""}${row.length === 1 && row[0].fullBleed ? " is-full-bleed" : ""}`} key={start}>{row.map((block, offset) => <div className="case-gallery-piece" key={start + offset}><Media block={block} title={block.alt || `${title} — project detail ${start + offset + 1}`} />{block.caption && <p className="case-caption">{block.caption}</p>}</div>)}</Reveal>);
     index += row.length;
   }
   return <section className="case-gallery" aria-label={`${title} — project gallery`}>{rows}</section>;
@@ -199,7 +199,7 @@ export default function ProjectsDetail() {
         {overviewImage && <Media block={overviewImage} title={overviewImage.alt || `${project.title} — project overview`} />}
         <div className="case-overview-copy"><h2>Overview</h2><ProjectSummary text={project.description || project.subtitle} />{project.link && <a className="case-original-link" href={project.link} target="_blank" rel="noopener noreferrer">VIEW FULL CASE <span aria-hidden="true">↗</span></a>}{project.team?.length > 0 && <section className="case-team"><h3>TEAM</h3>{project.team.map(member => <p key={member.name}>{member.role} <span className="home-slash">/ </span>{member.name}</p>)}</section>}</div>
       </section></Reveal>
-      {project.problem && <Reveal><Narrative title="Context & challenge" text={project.problem} /></Reveal>}
+      {project.problem && <Reveal><Narrative title={project.contextHeading || "Context & challenge"} text={project.problem} /></Reveal>}
       <ProjectGallery blocks={galleryBlocks} title={project.title} offset={overviewImage ? 1 : 0} />
       <Reveal><NextProject project={next} /></Reveal>
     </article>

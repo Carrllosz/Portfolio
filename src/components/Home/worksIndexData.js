@@ -1,7 +1,7 @@
 import { works } from "../Projects/Projects";
 import { projects } from "../../data/projectData";
 
-export const indexProjects = [...works.map(project => ({ ...project, comingSoon: Boolean(projects[project.id]?.comingSoon) })), { id: "trilha-azul", title: "Trilha Azul", categories: [], comingSoon: true }, { id: "how-it-feels", title: "How It Feels", categories: [], comingSoon: true }];
+export const indexProjects = [...works.map(project => ({ ...project, comingSoon: Boolean(projects[project.id]?.comingSoon) })), { id: "naia-v2", title: "NAIA v2", categories: ["UX/UI"], comingSoon: true }, { id: "trilha-azul", title: "Trilha Azul", categories: [], comingSoon: true }, { id: "how-it-feels", title: "How It Feels", categories: [], comingSoon: true }];
 export const media = Object.fromEntries(works.map(project => {
   const data = projects[project.id];
   const candidates = [project.video ? { video: project.video } : { image: project.image }, ...(data.hero ? [data.hero] : []), ...(data.contentBlocks || [])]
